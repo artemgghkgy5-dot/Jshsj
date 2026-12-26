@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Gram</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header { padding: 20px; text-align: center; background: #000; }
+        main { flex: 1; padding: 20px; padding-bottom: 80px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: #222;
+            padding: 10px 0;
+            border-top: 1px solid #444;
+        }
+        button {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button.active { color: #fff; font-weight: bold; }
+        .games-grid { display: grid; gap: 15px; }
+        .game-card { background: #333; padding: 20px; border-radius: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mega Gram</h1>
+</header>
+
+<main>
+    <!-- Вкладка ИГРА -->
+    <div id="tab-play" class="tab-content active">
+        <h2>Игры</h2>
+        <div class="games-grid">
+            <div class="game-card">🎮 Апгрейдер</div>
+            <div class="game-card">🚗 Коровка</div>
+            <div class="game-card">🚀 Ракета</div>
+            <div class="game-card">🚪 Двери</div>
+        </div>
+    </div>
+
+    <!-- Вкладка ИНВЕНТАРЬ -->
+    <div id="tab-inventory" class="tab-content">
+        <h2>Инвентарь</h2>
+        <p>Звезды: 0</p>
+        <p>Подарки: 0</p>
+    </div>
+
+    <!-- Вкладка ПРОФИЛЬ -->
+    <div id="tab-profile" class="tab-content">
+        <h2>Профиль</h2>
+        <p>Ник: Игрок</p>
+        <p>Друзья: 0</p>
+    </div>
+</main>
+
+<nav>
+    <button class="active" onclick="showTab('play')">Игра</button>
+    <button onclick="showTab('inventory')">Инвентарь</button>
+    <button onclick="showTab('profile')">Профиль</button>
+</nav>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById('tab-' + tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
